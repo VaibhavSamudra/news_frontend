@@ -1,8 +1,10 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
-const API_URL = import.meta.env.VITE_API_URL;
 import DOMPurify from "dompurify";
+import "../src/index.css"; // Ensure this is correctly imported
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function ArticlePage() {
   const { slug } = useParams();
@@ -38,18 +40,17 @@ export default function ArticlePage() {
       </p>
 
       {/* Article Image */}
-      <div className="w-full flex justify-center mb-6">
+      <div className="w-full flex justify-center mb-6 px-9">
         <img
           src={article.imageUrl}
           alt={article.title}
           className="max-h-[400px] w-full object-cover rounded-xl shadow"
         />
       </div>
-      {console.log(article.body)}
 
       {/* Article Body */}
       <article
-        className="prose prose-lg prose-slate dark:prose-invert max-w-none animate-fadeIn"
+        className="article-content"
         dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(article.body) }}
       />
     </div>
